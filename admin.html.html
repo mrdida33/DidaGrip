@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Didagrip | Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen">
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+      <div class="flex items-center justify-center gap-2.5 mb-6">
+        <div class="w-10 h-10 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-black text-xl">D</div>
+        <span class="text-2xl font-extrabold text-white">Dida<span class="text-emerald-400">grip</span> Admin</span>
+      </div>
+      <p class="text-center text-sm text-slate-400 mb-6">Sign in to manage gloves, boots, and descriptions.</p>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Username</label>
+          <input id="username" type="text" required placeholder="admin"
+                 class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Password</label>
+          <input id="password" type="password" required placeholder="••••••••"
+                 class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <p id="loginError" class="hidden text-sm text-rose-400 font-medium"></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+          Log In
+        </button>
+      </form>
+      <p class="mt-6 text-center text-xs text-slate-500">Demo login: <code>admin</code> / <code>didagrip123</code></p>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="dashboardView" class="hidden">
+    <header class="sticky top-0 z-30 bg-slate-900 border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-black">D</div>
+          <h1 class="font-bold text-lg text-white">Didagrip Inventory Manager</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="index.html" target="_blank" class="text-sm text-emerald-400 hover:underline px-3 py-1.5">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> View Store
+          </a>
+          <button id="logoutBtn" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-white transition">
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid lg:grid-cols-3 gap-8">
+      <!-- Add / Edit Form -->
+      <section class="lg:col-span-1">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sticky top-24">
+          <h2 id="formTitle" class="text-xl font-bold text-white mb-4">Add New Product</h2>
+          <form id="productForm" class="space-y-4">
+            <input type="hidden" id="editId" />
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Product Name</label>
+              <input id="pName" type="text" required placeholder="e.g. Nike Mercurial Boots"
+                     class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Brand</label>
+                <input id="pBrand" type="text" required placeholder="Adidas / Elite Sports"
+                       class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Type</label>
+                <select id="pType" class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                  <option value="Gloves">Gloves</option>
+                  <option value="Boots">Boots</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Color</label>
+                <input id="pColor" type="text" required placeholder="e.g. Red / Black"
+                       class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Cut / Style</label>
+                <input id="pCut" type="text" required placeholder="e.g. Negative Cut"
+                       class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Image URL</label>
+              <input id="pImage" type="url" required placeholder="https://..."
+                     class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Description</label>
+              <textarea id="pDesc" rows="3" required placeholder="Short description..."
+                        class="w-full px-3.5 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:outline-none"></textarea>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" id="saveBtn" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                Save Product
+              </button>
+              <button type="button" id="cancelEditBtn" class="hidden px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Product List -->
+      <section class="lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-white">Current Inventory (<span id="itemCount">0</span>)</h2>
+          <button id="resetBtn" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            Reset Default 16 Gloves
+          </button>
+        </div>
+        <div id="adminList" class="space-y-3"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'didagrip_products_v1';
+    const AUTH_KEY = 'didagrip_admin_auth';
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = '1500';
+
+    const DEFAULT_PRODUCTS = [
+      { id: 1, name: 'Adidas 2.0+ Green & Black', brand: 'Adidas', type: 'Gloves', color: 'Green / Black', cut: 'Negative Cut', description: 'Snug negative-cut fit in bold green and black with high-grip latex palm.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20Green%20and%20black.jpg?raw=true' },
+      { id: 2, name: 'Adidas 2.0+ Sea-Blue & Green', brand: 'Adidas', type: 'Gloves', color: 'Sea-Blue / Green', cut: 'Negative Cut', description: 'Eye-catching sea-blue and green colorway engineered for close ball control.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20Sea-blue%20and%20Green.jpg?raw=true' },
+      { id: 3, name: 'Adidas 2.0+ Red', brand: 'Adidas', type: 'Gloves', color: 'Red', cut: 'Negative Cut', description: 'Striking all-red match glove offering second-skin comfort and wrist stability.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20red.jpg?raw=true' },
+      { id: 4, name: 'Adidas 2.0+ White & Black', brand: 'Adidas', type: 'Gloves', color: 'White / Black', cut: 'Negative Cut', description: 'Classic white and black pro finish designed for crisp catches in all conditions.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20white%20and%20black.jpeg?raw=true' },
+      { id: 5, name: 'Elite Sports Pink', brand: 'Elite Sports', type: 'Gloves', color: 'Pink', cut: 'Hybrid / Negative Cut', description: 'Vibrant pink goalkeeper glove with durable latex palm and secure strap.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Pink.jpg?raw=true' },
+      { id: 6, name: 'Elite Sports Red', brand: 'Elite Sports', type: 'Gloves', color: 'Red', cut: 'Hybrid / Negative Cut', description: 'Bold red edition built for strong shot-stopping and palm durability.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Red.jpg?raw=true' },
+      { id: 7, name: 'Elite Sports Sea-Blue', brand: 'Elite Sports', type: 'Gloves', color: 'Sea-Blue', cut: 'Hybrid / Negative Cut', description: 'Fresh sea-blue finish with breathable backhand and wrapped grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Sea-Blue.jpg?raw=true' },
+      { id: 8, name: 'Elite Sports T1W Black', brand: 'Elite Sports', type: 'Gloves', color: 'Black', cut: 'Negative Cut', description: 'Stealth T1W black glove built for sleek aesthetics and match-day grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20T1W%20Black.webp?raw=true' },
+      { id: 9, name: 'Elite Sports T1W White', brand: 'Elite Sports', type: 'Gloves', color: 'White', cut: 'Negative Cut', description: 'Clean T1W white edition delivering soft cushioning and pro-level control.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20T1W%20White.webp?raw=true' },
+      { id: 10, name: 'Elite Sports White (Blue Inner)', brand: 'Elite Sports', type: 'Gloves', color: 'White / Blue', cut: 'Hybrid Cut', description: 'Crisp white outer paired with a contrasting blue inner gusset for comfort.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white%20with%20Blue%20inner.jpg?raw=true' },
+      { id: 11, name: 'Elite Sports White (Black Inner)', brand: 'Elite Sports', type: 'Gloves', color: 'White / Black', cut: 'Hybrid Cut', description: 'Clean white backhand with black inner lining for a locked-in feel.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white%20with%20black%20inner.jpg?raw=true' },
+      { id: 12, name: 'Elite Sports White', brand: 'Elite Sports', type: 'Gloves', color: 'White', cut: 'Hybrid Cut', description: 'All-white classic keeper glove tailored for dependable grip and flexibility.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white.jpg?raw=true' },
+      { id: 13, name: 'Elite Sports T1W Pink', brand: 'Elite Sports', type: 'Gloves', color: 'Pink', cut: 'Negative Cut', description: 'Standout T1W pink colorway offering snug finger fit and elite latex grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20sports%20T1W%20pink.png?raw=true' },
+      { id: 14, name: 'Elite Sports T1W Blue', brand: 'Elite Sports', type: 'Gloves', color: 'Blue', cut: 'Negative Cut', description: 'Sharp T1W blue edition engineered for agile saves and wrist support.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20sports%20t1w%20Blue.png?raw=true' },
+      { id: 15, name: 'THB Blue', brand: 'THB', type: 'Gloves', color: 'Blue', cut: 'Roll / Negative Hybrid', description: 'Durable THB blue goalkeeper glove designed for training and match play.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/THB%20blue.jpg?raw=true' },
+      { id: 16, name: 'THB Pink', brand: 'THB', type: 'Gloves', color: 'Pink', cut: 'Roll / Negative Hybrid', description: 'Bold THB pink edition offering padded palm comfort and solid latex tack.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/THB%20pink.jpg?raw=true' }
+    ];
+
+    function getProducts() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PRODUCTS));
+      return DEFAULT_PRODUCTS;
+    }
+
+    function saveProducts(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    // Auth Handling
+    const loginView = document.getElementById('loginView');
+    const dashboardView = document.getElementById('dashboardView');
+
+    function checkAuth() {
+      if (sessionStorage.getItem(AUTH_KEY) === 'true') {
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+        renderList();
+      } else {
+        loginView.classList.remove('hidden');
+        dashboardView.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const err = document.getElementById('loginError');
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        sessionStorage.setItem(AUTH_KEY, 'true');
+        err.classList.add('hidden');
+        checkAuth();
+      } else {
+        err.textContent = 'Invalid username or password.';
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem(AUTH_KEY);
+      checkAuth();
+    });
+
+    // Inventory CRUD
+    function renderList() {
+      const list = getProducts();
+      document.getElementById('itemCount').textContent = list.length;
+      const container = document.getElementById('adminList');
+      container.innerHTML = list.map(p => `
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 flex items-center gap-4">
+          <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-lg object-cover bg-slate-950 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-white text-sm truncate">${p.name}</h3>
+            <p class="text-xs text-slate-400 truncate">${p.brand} • ${p.type} • ${p.color} • ${p.cut}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="editProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-400">Edit</button>
+            <button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-xs font-semibold text-rose-400">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const form = document.getElementById('productForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const list = getProducts();
+      const editId = document.getElementById('editId').value;
+      const item = {
+        id: editId ? Number(editId) : Date.now(),
+        name: document.getElementById('pName').value.trim(),
+        brand: document.getElementById('pBrand').value.trim(),
+        type: document.getElementById('pType').value,
+        color: document.getElementById('pColor').value.trim(),
+        cut: document.getElementById('pCut').value.trim(),
+        image: document.getElementById('pImage').value.trim(),
+        description: document.getElementById('pDesc').value.trim()
+      };
+
+      if (editId) {
+        const idx = list.findIndex(x => x.id === Number(editId));
+        if (idx > -1) list[idx] = item;
+      } else {
+        list.unshift(item);
+      }
+
+      saveProducts(list);
+      resetForm();
+      renderList();
+    });
+
+    function editProduct(id) {
+      const p = getProducts().find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editId').value = p.id;
+      document.getElementById('pName').value = p.name;
+      document.getElementById('pBrand').value = p.brand;
+      document.getElementById('pType').value = p.type;
+      document.getElementById('pColor').value = p.color;
+      document.getElementById('pCut').value = p.cut;
+      document.getElementById('pImage').value = p.image;
+      document.getElementById('pDesc').value = p.description;
+      document.getElementById('formTitle').textContent = 'Edit Product';
+      document.getElementById('saveBtn').textContent = 'Update Product';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Delete this product?')) return;
+      const list = getProducts().filter(x => x.id !== id);
+      saveProducts(list);
+      renderList();
+    }
+
+    function resetForm() {
+      form.reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('formTitle').textContent = 'Add New Product';
+      document.getElementById('saveBtn').textContent = 'Save Product';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!confirm('Reset catalog back to the original 16 gloves?')) return;
+      saveProducts(DEFAULT_PRODUCTS);
+      renderList();
+    });
+
+    checkAuth();
+  </script>
+</body>
+</html>
