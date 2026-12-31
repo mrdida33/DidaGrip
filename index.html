@@ -14,19 +14,19 @@
 </head>
 <body class="bg-slate-950 text-slate-100 font-sans antialiased">
 
-  <!-- Navbar (NO Admin Button or Link) -->
+  <!-- Navbar -->
   <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#home" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-black text-lg">D</div>
-        <span class="text-xl font-extrabold tracking-tight text-white">Dida<span class="text-emerald-400">grip</span></span>
+        <span class="text-xl font-extrabold tracking-tight text-white">Dida<span class="text-emerald-400">Grip</span></span>
       </a>
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
         <a href="#home" class="hover:text-emerald-400 transition">Home</a>
         <a href="#catalog" class="hover:text-emerald-400 transition">Gloves & Boots</a>
         <a href="#locations" class="hover:text-emerald-400 transition">Locations</a>
       </nav>
-      <a href="https://wa.me/233540167490?text=Hello%20Didagrip!%20I%20want%20to%20order%20goalkeeper%20gear."
+      <a href="https://wa.me/233540167490?text=Hello%20DidaGrip!%20I%20want%20to%20order%20goalkeeper%20gear."
          target="_blank" rel="noopener"
          class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm px-4 py-2 rounded-full transition">
         <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -43,7 +43,7 @@
           Ghana's #1 Keeper Store
         </span>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-          Defend Your Territory with <span class="text-emerald-400">Didagrip</span>
+          Defend Your Territory with <span class="text-emerald-400">DidaGrip</span>
         </h1>
         <p class="mt-5 text-slate-400 text-lg max-w-xl">
           Pro-grade goalkeeper gloves and football boots delivered across <strong class="text-slate-200">Kumasi, Accra, and Techiman</strong>. Browse our gallery and message us on WhatsApp to reserve your pair.
@@ -61,25 +61,46 @@
       <div class="relative flex justify-center">
         <div class="absolute inset-0 bg-emerald-500/15 blur-3xl rounded-full"></div>
         <img src="https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20Green%20and%20black.jpg?raw=true"
-             alt="Featured Didagrip Glove"
+             alt="Featured DidaGrip Glove"
              class="relative rounded-2xl border border-slate-800 shadow-2xl max-h-[420px] w-full object-cover" />
       </div>
     </div>
   </section>
 
-  <!-- Catalog Section (4 images in a row on tablets & desktops) -->
+  <!-- Catalog Section -->
   <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <h2 class="text-3xl font-extrabold text-white">Our Collection</h2>
-        <p class="text-slate-400 mt-1">Click any image to view closer or inquire via WhatsApp.</p>
+    <div class="flex flex-col gap-6 mb-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-extrabold text-white">Our Collection</h2>
+          <p class="text-slate-400 mt-1">Select your branch to see accurate pricing. Click any glove to view or order.</p>
+        </div>
+
+        <!-- Branch Selector -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-1.5 inline-flex items-center gap-1 self-start md:self-auto" id="branchSelector">
+          <span class="text-xs font-semibold text-slate-400 px-2"><i class="fa-solid fa-location-dot text-emerald-400 mr-1"></i>Branch:</span>
+          <button data-branch="Kumasi" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">
+            Kumasi (Main)
+          </button>
+          <button data-branch="Accra" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+            Accra (+30 GHC)
+          </button>
+          <button data-branch="Techiman" class="branch-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+            Techiman (+30 GHC)
+          </button>
+        </div>
       </div>
+
+      <!-- Category Filters -->
       <div class="flex flex-wrap gap-2" id="filterButtons">
-        <button data-filter="All" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-500 text-slate-950">All</button>
-        <button data-filter="Adidas" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Adidas</button>
-        <button data-filter="Elite Sports" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Elite Sports</button>
-        <button data-filter="THB" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">THB</button>
-        <button data-filter="Boots" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Boots</button>
+        <button data-filter="All" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-semibold bg-emerald-500 text-slate-950 transition">All</button>
+        <button data-filter="Adidas" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Adidas</button>
+        <button data-filter="Reusch" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Reusch</button>
+        <button data-filter="Elite Sports" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Elite Sports</button>
+        <button data-filter="THB" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">THB</button>
+        <button data-filter="DidaGrip" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">DidaGrip</button>
+        <button data-filter="Other" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Other</button>
+        <button data-filter="Boots" class="filter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Boots</button>
       </div>
     </div>
 
@@ -110,7 +131,7 @@
             <i class="fa-solid fa-location-dot"></i>
           </div>
           <h3 class="text-xl font-bold text-white">Accra</h3>
-          <p class="text-slate-400 text-sm mt-1">Greater Accra Dispatch</p>
+          <p class="text-slate-400 text-sm mt-1">Greater Accra Dispatch (+30 GHC)</p>
           <div class="mt-3 space-y-1">
             <a href="tel:0558065734" class="block text-lg font-semibold text-emerald-400 hover:underline">0558065734</a>
             <a href="tel:0546432998" class="block text-lg font-semibold text-emerald-400 hover:underline">0546432998</a>
@@ -122,7 +143,7 @@
             <i class="fa-solid fa-location-dot"></i>
           </div>
           <h3 class="text-xl font-bold text-white">Techiman</h3>
-          <p class="text-slate-400 text-sm mt-1">Bono East Branch</p>
+          <p class="text-slate-400 text-sm mt-1">Bono East Branch (+30 GHC)</p>
           <a href="tel:0544694006" class="block mt-3 text-lg font-semibold text-emerald-400 hover:underline">0544694006</a>
         </div>
       </div>
@@ -131,20 +152,23 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
-    <p>&copy; <span id="year"></span> Didagrip Goalkeeper Gloves & Boots. Kumasi &bull; Accra &bull; Techiman.</p>
+    <p>&copy; <span id="year"></span> DidaGrip Goalkeeper Gloves & Boots. Kumasi &bull; Accra &bull; Techiman.</p>
   </footer>
 
-  <!-- Lightbox Modal for Viewing Images -->
+  <!-- Lightbox Modal -->
   <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="relative max-w-2xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
       <button id="closeModal" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-950/80 text-white hover:bg-emerald-500 hover:text-slate-950 transition">
         <i class="fa-solid fa-xmark"></i>
       </button>
-      <img id="modalImg" src="" alt="" class="w-full max-h-[65vh] object-contain bg-slate-950" />
+      <img id="modalImg" src="" alt="" class="w-full max-h-[60vh] object-contain bg-slate-950" />
       <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 id="modalTitle" class="text-lg font-bold text-white"></h3>
-          <p id="modalDesc" class="text-sm text-slate-400 mt-0.5"></p>
+          <div class="flex items-center gap-3">
+            <h3 id="modalTitle" class="text-lg font-bold text-white"></h3>
+            <span id="modalPrice" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-sm font-bold"></span>
+          </div>
+          <p id="modalDesc" class="text-sm text-slate-400 mt-1"></p>
         </div>
         <a id="modalWa" href="#" target="_blank" rel="noopener"
            class="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-4 py-2.5 rounded-xl transition">
@@ -155,7 +179,7 @@
   </div>
 
   <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/233540167490?text=Hello%20Didagrip!%20I%20saw%20your%20website%20and%20want%20to%20make%20an%20inquiry."
+  <a href="https://wa.me/233540167490?text=Hello%20DidaGrip!%20I%20saw%20your%20website%20and%20want%20to%20make%20an%20inquiry."
      target="_blank" rel="noopener"
      title="Chat on WhatsApp"
      class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 flex items-center justify-center text-3xl transition hover:scale-110">
@@ -163,25 +187,36 @@
   </a>
 
   <script>
-    const STORAGE_KEY = 'didagrip_products_v1';
+    const STORAGE_KEY = 'didagrip_products_v2';
+    const OTHER_BRANCH_SURCHARGE = 30;
 
+    // Newly added gloves are placed first (ID 25 down to 1)
     const DEFAULT_PRODUCTS = [
-      { id: 1, name: 'Adidas 2.0+ Green & Black', brand: 'Adidas', type: 'Gloves', color: 'Green / Black', cut: 'Negative Cut', description: 'Snug negative-cut fit in bold green and black with high-grip latex palm.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20Green%20and%20black.jpg?raw=true' },
-      { id: 2, name: 'Adidas 2.0+ Sea-Blue & Green', brand: 'Adidas', type: 'Gloves', color: 'Sea-Blue / Green', cut: 'Negative Cut', description: 'Eye-catching sea-blue and green colorway engineered for close ball control.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20Sea-blue%20and%20Green.jpg?raw=true' },
-      { id: 3, name: 'Adidas 2.0+ Red', brand: 'Adidas', type: 'Gloves', color: 'Red', cut: 'Negative Cut', description: 'Striking all-red match glove offering second-skin comfort and wrist stability.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20red.jpg?raw=true' },
-      { id: 4, name: 'Adidas 2.0+ White & Black', brand: 'Adidas', type: 'Gloves', color: 'White / Black', cut: 'Negative Cut', description: 'Classic white and black pro finish designed for crisp catches in all conditions.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20white%20and%20black.jpeg?raw=true' },
-      { id: 5, name: 'Elite Sports Pink', brand: 'Elite Sports', type: 'Gloves', color: 'Pink', cut: 'Hybrid / Negative Cut', description: 'Vibrant pink goalkeeper glove with durable latex palm and secure strap.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Pink.jpg?raw=true' },
-      { id: 6, name: 'Elite Sports Red', brand: 'Elite Sports', type: 'Gloves', color: 'Red', cut: 'Hybrid / Negative Cut', description: 'Bold red edition built for strong shot-stopping and palm durability.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Red.jpg?raw=true' },
-      { id: 7, name: 'Elite Sports Sea-Blue', brand: 'Elite Sports', type: 'Gloves', color: 'Sea-Blue', cut: 'Hybrid / Negative Cut', description: 'Fresh sea-blue finish with breathable backhand and wrapped grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Sea-Blue.jpg?raw=true' },
-      { id: 8, name: 'Elite Sports T1W Black', brand: 'Elite Sports', type: 'Gloves', color: 'Black', cut: 'Negative Cut', description: 'Stealth T1W black glove built for sleek aesthetics and match-day grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20T1W%20Black.webp?raw=true' },
-      { id: 9, name: 'Elite Sports T1W White', brand: 'Elite Sports', type: 'Gloves', color: 'White', cut: 'Negative Cut', description: 'Clean T1W white edition delivering soft cushioning and pro-level control.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20T1W%20White.webp?raw=true' },
-      { id: 10, name: 'Elite Sports White (Blue Inner)', brand: 'Elite Sports', type: 'Gloves', color: 'White / Blue', cut: 'Hybrid Cut', description: 'Crisp white outer paired with a contrasting blue inner gusset for comfort.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white%20with%20Blue%20inner.jpg?raw=true' },
-      { id: 11, name: 'Elite Sports White (Black Inner)', brand: 'Elite Sports', type: 'Gloves', color: 'White / Black', cut: 'Hybrid Cut', description: 'Clean white backhand with black inner lining for a locked-in feel.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white%20with%20black%20inner.jpg?raw=true' },
-      { id: 12, name: 'Elite Sports White', brand: 'Elite Sports', type: 'Gloves', color: 'White', cut: 'Hybrid Cut', description: 'All-white classic keeper glove tailored for dependable grip and flexibility.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white.jpg?raw=true' },
-      { id: 13, name: 'Elite Sports T1W Pink', brand: 'Elite Sports', type: 'Gloves', color: 'Pink', cut: 'Negative Cut', description: 'Standout T1W pink colorway offering snug finger fit and elite latex grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20sports%20T1W%20pink.png?raw=true' },
-      { id: 14, name: 'Elite Sports T1W Blue', brand: 'Elite Sports', type: 'Gloves', color: 'Blue', cut: 'Negative Cut', description: 'Sharp T1W blue edition engineered for agile saves and wrist support.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20sports%20t1w%20Blue.png?raw=true' },
-      { id: 15, name: 'THB Blue', brand: 'THB', type: 'Gloves', color: 'Blue', cut: 'Roll / Negative Hybrid', description: 'Durable THB blue goalkeeper glove designed for training and match play.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/THB%20blue.jpg?raw=true' },
-      { id: 16, name: 'THB Pink', brand: 'THB', type: 'Gloves', color: 'Pink', cut: 'Roll / Negative Hybrid', description: 'Bold THB pink edition offering padded palm comfort and solid latex tack.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/THB%20pink.jpg?raw=true' }
+      { id: 25, name: 'Reusch Pure Contact. Blue and Orange', brand: 'Reusch', type: 'Gloves', color: 'Blue / Orange', cut: 'Negative Cut', price: 350, active: true, description: 'Classic Blue and Orange edition with ergonomic fit for enhanced performance.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Reusch%20Attrakt%20Pure%20Contact.Blue%20and%20Orange.jpg?raw=true' },
+      { id: 24, name: 'Reusch Pure Contact. Black', brand: 'Reusch', type: 'Gloves', color: 'Black', cut: 'Negative Cut', price: 350, active: true, description: 'Classic Black edition with ergonomic fit for enhanced performance.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Reusch%20Attrakt%20Pure%20Contact.Black.jpg?raw=true' },
+      { id: 23, name: 'Reusch Pure Contact. Red', brand: 'Reusch', type: 'Gloves', color: 'Red', cut: 'Negative Cut', price: 350, active: true, description: 'Classic Red edition with ergonomic fit for enhanced performance.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Reusch%20Attrakt%20Pure%20Contact.%20Red.jpg?raw=true' },
+      { id: 22, name: 'Reusch Attrakt Duo. Red and Black', brand: 'Reusch', type: 'Gloves', color: 'Red / Black', cut: 'Negative Cut', price: 400, active: true, description: 'Eye-catching Red and black design with premium latex for superior grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Reusch%20Attrakt%20Duo.%20Red%20and%20Black.jpg?raw=true' },
+      { id: 21, name: 'Reusch Attrakt Duo. Orange', brand: 'Reusch', type: 'Gloves', color: 'Orange', cut: 'Negative Cut', price: 400, active: true, description: 'Vibrant orange edition with ergonomic fit and durable latex palm.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Reusch%20Attrakt%20Duo.%20Orange.jpg?raw=true' },
+      { id: 20, name: 'Reusch Attrakt Duo. Blue', brand: 'Reusch', type: 'Gloves', color: 'Blue', cut: 'Negative Cut', price: 400, active: true, description: 'Bold blue design with high-quality latex for optimal grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Reusch%20Attrakt%20Duo.%20Blue.jpg?raw=true' },
+      { id: 19, name: 'Reusch Attrakt Duo. Aqua', brand: 'Reusch', type: 'Gloves', color: 'Aqua', cut: 'Negative Cut', price: 400, active: true, description: 'Striking sky-blue and black edition with ergonomic fit for enhanced performance.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Reusch%20Attrakt%20Duo.%20Aqua.jpg?raw=true' },
+      { id: 18, name: 'Adidas 2.0+ White & Green 2027-28', brand: 'Adidas', type: 'Gloves', color: 'White / Green', cut: 'Hybrid Cut', price: 500, active: true, description: 'Dynamic white and green design with premium latex for superior ball control.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0%20white%20and%20green%202027-2028%20version.jpg?raw=true' },
+      { id: 17, name: 'Adidas 2.0+ Blue & White 2027-28', brand: 'Adidas', type: 'Gloves', color: 'Blue / White', cut: 'Hybrid Cut', price: 500, active: true, description: 'Snug negative-cut fit in bold blue and white with high-grip latex palm.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0%20Blue%20and%20Red%202027-2028%20version.jpg?raw=true' },
+      { id: 16, name: 'THB Pink', brand: 'THB', type: 'Gloves', color: 'Pink', cut: 'Roll / Negative Hybrid', price: 550, active: true, description: 'Bold THB pink edition offering padded palm comfort and solid latex tack.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/THB%20pink.jpg?raw=true' },
+      { id: 15, name: 'THB Blue', brand: 'THB', type: 'Gloves', color: 'Blue', cut: 'Roll / Negative Hybrid', price: 550, active: true, description: 'Durable THB blue goalkeeper glove designed for training and match play.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/THB%20blue.jpg?raw=true' },
+      { id: 14, name: 'Elite Sports T1W Blue', brand: 'Elite Sports', type: 'Gloves', color: 'Blue', cut: 'Negative Cut', price: 550, active: true, description: 'Sharp T1W blue edition engineered for agile saves and wrist support.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20sports%20t1w%20Blue.png?raw=true' },
+      { id: 13, name: 'Elite Sports T1W Pink', brand: 'Elite Sports', type: 'Gloves', color: 'Pink', cut: 'Negative Cut', price: 550, active: true, description: 'Standout T1W pink colorway offering snug finger fit and elite latex grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20sports%20T1W%20pink.png?raw=true' },
+      { id: 12, name: 'Elite Sports White', brand: 'Elite Sports', type: 'Gloves', color: 'White', cut: 'Hybrid Cut', price: 550, active: true, description: 'All-white classic keeper glove tailored for dependable grip and flexibility.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white.jpg?raw=true' },
+      { id: 11, name: 'Elite Sports White (Black Inner)', brand: 'Elite Sports', type: 'Gloves', color: 'White / Black', cut: 'Hybrid Cut', price: 550, active: true, description: 'Clean white backhand with black inner lining for a locked-in feel.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white%20with%20black%20inner.jpg?raw=true' },
+      { id: 10, name: 'Elite Sports White (Blue Inner)', brand: 'Elite Sports', type: 'Gloves', color: 'White / Blue', cut: 'Hybrid Cut', price: 550, active: true, description: 'Crisp white outer paired with a contrasting blue inner gusset for comfort.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20white%20with%20Blue%20inner.jpg?raw=true' },
+      { id: 9, name: 'Elite Sports T1W White', brand: 'Elite Sports', type: 'Gloves', color: 'White', cut: 'Negative Cut', price: 550, active: true, description: 'Clean T1W white edition delivering soft cushioning and pro-level control.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20T1W%20White.webp?raw=true' },
+      { id: 8, name: 'Elite Sports T1W Black', brand: 'Elite Sports', type: 'Gloves', color: 'Black', cut: 'Negative Cut', price: 550, active: true, description: 'Stealth T1W black glove built for sleek aesthetics and match-day grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20T1W%20Black.webp?raw=true' },
+      { id: 7, name: 'Elite Sports Sea-Blue', brand: 'Elite Sports', type: 'Gloves', color: 'Sea-Blue', cut: 'Hybrid / Negative Cut', price: 550, active: true, description: 'Fresh sea-blue finish with breathable backhand and wrapped grip.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Sea-Blue.jpg?raw=true' },
+      { id: 6, name: 'Elite Sports Red', brand: 'Elite Sports', type: 'Gloves', color: 'Red', cut: 'Hybrid / Negative Cut', price: 550, active: true, description: 'Bold red edition built for strong shot-stopping and palm durability.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Red.jpg?raw=true' },
+      { id: 5, name: 'Elite Sports Pink', brand: 'Elite Sports', type: 'Gloves', color: 'Pink', cut: 'Hybrid / Negative Cut', price: 550, active: true, description: 'Vibrant pink goalkeeper glove with durable latex palm and secure strap.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Elite%20Sports%20Pink.jpg?raw=true' },
+      { id: 4, name: 'Adidas 2.0+ White & Black', brand: 'Adidas', type: 'Gloves', color: 'White / Black', cut: 'Hybrid Cut', price: 400, active: true, description: 'Classic white and black pro finish designed for crisp catches in all conditions.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20white%20and%20black.jpeg?raw=true' },
+      { id: 3, name: 'Adidas 2.0+ Red', brand: 'Adidas', type: 'Gloves', color: 'Red', cut: 'Hybrid Cut', price: 400, active: true, description: 'Striking all-red match glove offering second-skin comfort and wrist stability.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20red.jpg?raw=true' },
+      { id: 2, name: 'Adidas 2.0+ Sea-Blue & Green', brand: 'Adidas', type: 'Gloves', color: 'Sea-Blue / Green', cut: 'Hybrid Cut', price: 400, active: true, description: 'Eye-catching sea-blue and green colorway engineered for close ball control.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20Sea-blue%20and%20Green.jpg?raw=true' },
+      { id: 1, name: 'Adidas 2.0+ Green & Black', brand: 'Adidas', type: 'Gloves', color: 'Green / Black', cut: 'Hybrid Cut', price: 400, active: true, description: 'Snug negative-cut fit in bold green and black with high-grip latex palm.', image: 'https://github.com/mrdida33/DidaGripStore/blob/main/images/Adidas%202.0+%20Green%20and%20black.jpg?raw=true' }
     ];
 
     function getProducts() {
@@ -194,10 +229,17 @@
     }
 
     let currentFilter = 'All';
+    let currentBranch = 'Kumasi';
     const grid = document.getElementById('productGrid');
 
+    function getDisplayPrice(basePrice) {
+      const price = Number(basePrice) || 0;
+      return currentBranch === 'Kumasi' ? price : price + OTHER_BRANCH_SURCHARGE;
+    }
+
     function renderProducts() {
-      const products = getProducts();
+      // Only show active (in-stock) items
+      const products = getProducts().filter(p => p.active !== false);
       const filtered = products.filter(p => {
         if (currentFilter === 'All') return true;
         if (currentFilter === 'Boots') return p.type === 'Boots';
@@ -209,13 +251,18 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
+      grid.innerHTML = filtered.map(p => {
+        const displayPrice = getDisplayPrice(p.price);
+        return `
         <article class="product-card bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden flex flex-col cursor-pointer hover:border-emerald-500/50 transition"
                  onclick="openModal(${p.id})">
           <div class="relative aspect-square bg-slate-950 overflow-hidden">
             <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
             <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/80 text-emerald-400 border border-slate-700">
               ${p.brand}
+            </span>
+            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg text-xs font-black bg-emerald-500 text-slate-950 shadow">
+              ${displayPrice} GHC
             </span>
           </div>
           <div class="p-3 sm:p-4 flex-1 flex flex-col">
@@ -227,10 +274,24 @@
             <p class="mt-2 text-xs text-slate-400 line-clamp-2">${p.description}</p>
           </div>
         </article>
-      `).join('');
+      `}).join('');
     }
 
-    // Filters
+    // Branch Selector
+    document.querySelectorAll('.branch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.branch-btn').forEach(b => {
+          b.classList.remove('bg-emerald-500', 'text-slate-950', 'font-bold');
+          b.classList.add('text-slate-300', 'hover:bg-slate-800', 'font-semibold');
+        });
+        btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'font-semibold');
+        btn.classList.add('bg-emerald-500', 'text-slate-950', 'font-bold');
+        currentBranch = btn.dataset.branch;
+        renderProducts();
+      });
+    });
+
+    // Category Filters
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => {
@@ -249,11 +310,13 @@
     function openModal(id) {
       const p = getProducts().find(item => item.id === id);
       if (!p) return;
+      const displayPrice = getDisplayPrice(p.price);
       document.getElementById('modalImg').src = p.image;
       document.getElementById('modalImg').alt = p.name;
       document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalPrice').textContent = `${displayPrice} GHC (${currentBranch})`;
       document.getElementById('modalDesc').textContent = `${p.color} • ${p.cut} — ${p.description}`;
-      const msg = encodeURIComponent(`Hello Didagrip! I'm interested in: ${p.name} (${p.color}, ${p.cut}).`);
+      const msg = encodeURIComponent(`Hello DidaGrip! I'm interested in: ${p.name} (${p.color}, ${p.cut}) — ${displayPrice} GHC from ${currentBranch} branch.`);
       document.getElementById('modalWa').href = `https://wa.me/233540167490?text=${msg}`;
       modal.classList.remove('hidden');
     }
